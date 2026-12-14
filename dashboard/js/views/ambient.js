@@ -45,6 +45,10 @@ import { COUNTDOWNS, CUSTODY } from '../config.js';
 
   App.on('mode', function (m) {
     clearInterval(shiftTimer);
+    // Fresh start every few hours to drop memory the WebView piles up (decoded photos, etc.).
+    // Only as the screensaver starts, so nobody is mid-tap; skipped offline so photos keep showing.
+    // ponytail: blunt reset; find and fix the actual leak if this ever isn't enough.
+    if (m === 'ambient' && performance.now() > 4 * 3600e3 && navigator.onLine) { location.reload(); return; }
     if (m === 'ambient') { amb.show.start(); paint(); shiftTimer = setInterval(pixelShift, 60000); }
     else amb.show.stop();
     if (m === 'night') { paint(); shiftTimer = setInterval(pixelShift, 60000); }

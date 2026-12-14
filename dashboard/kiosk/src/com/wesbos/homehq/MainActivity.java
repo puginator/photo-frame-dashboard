@@ -28,6 +28,7 @@ import android.view.InputDevice;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.SslErrorHandler;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -88,6 +89,10 @@ public class MainActivity extends Activity {
   static final int PROBE_TIMEOUT_MS = 10000;
   static final long PORTAL_CHECK_MS = 5000;
   static final long PORTAL_GIVE_UP_MS = 10 * 60 * 1000;
+  // Watchdog: ping the page every WATCH_MS; if it hasn't answered for HUNG_MS the page (or the
+  // WebView's renderer) is stuck, e.g. a frozen screensaver clock that ignores taps, so rebuild it.
+  static final long WATCH_MS = 30 * 1000;
+  static final long HUNG_MS = 2 * 60 * 1000;
   static final int PROBE_ONLINE = 0, PROBE_PORTAL = 1, PROBE_FAILED = 2;
 
   private WebView web;
@@ -112,6 +117,21 @@ public class MainActivity extends Activity {
   private long portalSince;
   private LinearLayout portalBar;
   private TextView portalText;
+  private long lastPong;
+
+  private final Runnable watchdog = new Runnable() {
+    @Override
+    public void run() {
+      long now = SystemClock.uptimeMillis();
+      if (now - lastPong > HUNG_MS) {
+        Log.w(TAG, "Page has not answered for " + (now - lastPong) / 1000 + " s, rebuilding the WebView");
+        recreate(); // onDestroy frees the old WebView; onCreate builds a new one and reloads
+        return;
+      }
+      web.evaluateJavascript("1", v -> lastPong = SystemClock.uptimeMillis());
+      handler.postDelayed(this, WATCH_MS);
+    }
+  };
 
   private final Runnable retry = new Runnable() {
     @Override
@@ -237,6 +257,15 @@ public class MainActivity extends Activity {
       }
 
       @Override
+      public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+        // Android 8+: the renderer crashed or was killed for memory. Returning false would kill the
+        // whole app; rebuild instead.
+        Log.w(TAG, "WebView renderer gone (crashed: " + detail.didCrash() + "), rebuilding");
+        recreate();
+        return true;
+      }
+
+      @Override
       public void onReceivedSslError(WebView view, SslErrorHandler h, SslError error) {
         // Never bypass a certificate error. Frames without a clock battery boot with an old date
         // after a power cut, so every certificate looks invalid until network time arrives. Treat
@@ -308,11 +337,15 @@ public class MainActivity extends Activity {
   protected void onResume() {
     super.onResume();
     NavigationService.setDashboardVisible(true);
+    lastPong = SystemClock.uptimeMillis();
+    handler.removeCallbacks(watchdog);
+    handler.postDelayed(watchdog, WATCH_MS);
   }
 
   @Override
   protected void onPause() {
     cancelExit();
+    handler.removeCallbacks(watchdog); // another app is in front; the page may be paused
     NavigationService.setDashboardVisible(false);
     super.onPause();
   }
