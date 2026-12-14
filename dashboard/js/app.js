@@ -313,7 +313,7 @@ import { COUNTDOWNS } from './config.js';
     if (idleSec >= App.idle.ambient) {
       App.closeSheet();
       App.go('home');
-      App.setMode(App.isNight() ? 'night' : 'ambient');
+      App.setMode('ambient');
     }
   }
   App.resetIdle = function () { idleSec = 0; };

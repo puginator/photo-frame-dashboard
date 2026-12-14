@@ -57,11 +57,12 @@ export function custody(now, cfg) {
   if (y !== t && now.getHours() + now.getMinutes() / 60 < h) detail = 'With ' + N[y] + ' now. ' + N[t] + ' picks you up ' + at(h).replace('in the', 'this') + '.';
   else if (m !== t) detail = 'Back with ' + N[m] + ' tomorrow ' + at(hm).replace('in the ', '') + '.';
   else detail = 'With ' + N[t] + ' tomorrow night too.';
-  if (exT) detail = exT.note + '. ' + detail;
+  if (exT && exT.note) detail = exT.note + '. ' + detail;
 
   var tDetail = m === t ? 'With ' + N[m] + ' all day'
     : N[t] + (hm === 12 ? ' until noon' : hm < 12 ? ' in the morning' : ' until the afternoon') + ', then ' + N[m];
-  if (exM) tDetail = exM.note + ', ' + N[m] + ' at night'; // the rule's "all day" may not hold on an exception
+  // Override the rule's "all day" when tomorrow is an exception; keep the normal handoff copy if there's no note.
+  if (exM && exM.note) tDetail = exM.note + ', ' + N[m] + ' at night';
 
   return { tonight: t, detail: detail, tomorrow: { tonight: m, detail: tDetail } };
 }
