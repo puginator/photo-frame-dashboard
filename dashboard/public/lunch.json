@@ -1,5 +1,5 @@
 {
-  "_source": "NV School District elementary lunch menu, https://nv.k12.wa.us/53976_3 (ELEMENTARY LUNCH PDF: https://files.smartsites.parentsquare.com/5256/elem.pdf). November 2026 verified 2026-11-02. Contract: date -> { main, alt?, sides?, notes? }; no entry = no school lunch.",
+  "_source": "NV School District elementary lunch menu, https://nv.k12.wa.us/53976_3 (ELEMENTARY LUNCH PDF: https://files.smartsites.parentsquare.com/5256/elem.pdf). December 2026 verified 2026-12-03 (November 2026 verified 2026-11-02); winter break Dec 21–Jan 1. Contract: date -> { main, alt?, sides?, notes? }; no entry = no school lunch.",
   "2026-10-01": {
     "main": "Chicken drumstick with golden corn",
     "alt": "Yogurt parfait with local berries, muffin & sunflower seeds"
@@ -191,5 +191,73 @@
   "2026-11-30": {
     "main": "Chicken corndog with potatoes",
     "alt": "PBJ pocket with string cheese & crackers"
+  },
+  "2026-12-01": {
+    "main": "Cheesy breadsticks with dipping sauce",
+    "alt": "Bagel lunch with fruit yogurt & sunflower seeds"
+  },
+  "2026-12-02": {
+    "main": "Mandarin orange chicken with rice",
+    "alt": "PBJ pocket with string cheese",
+    "sides": [
+      "Graham cookies (both lunch options)"
+    ]
+  },
+  "2026-12-03": {
+    "main": "Chicken burger on a whole grain bun",
+    "alt": "Yogurt parfait with local berries, granola or muffin & sunflower seeds"
+  },
+  "2026-12-04": {
+    "main": "Pizza day",
+    "alt": "Mix it up: pick a cold entree",
+    "notes": "Slushie day"
+  },
+  "2026-12-07": {
+    "main": "Chicken tenders with potatoes",
+    "alt": "PBJ pocket with string cheese",
+    "sides": [
+      "Crackers (both lunch options)"
+    ]
+  },
+  "2026-12-08": {
+    "main": "Mini calzones with dipping sauce",
+    "alt": "Bagel with cream cheese or peanut butter; fruit yogurt & sunflower seeds"
+  },
+  "2026-12-09": {
+    "main": "Smithfield's all-beef hot dog on a whole grain bun",
+    "alt": "Turkey & cheese croissant",
+    "sides": [
+      "Lay’s Original chips (both lunch options)"
+    ],
+    "notes": "Early release"
+  },
+  "2026-12-10": {
+    "main": "Beef dippers with garlic toast",
+    "alt": "Yogurt parfait with local berries, granola or muffin & sunflower seeds"
+  },
+  "2026-12-11": {
+    "main": "Pizza day",
+    "alt": "Mix it up: pick a cold entree"
+  },
+  "2026-12-14": {
+    "main": "Chicken burger on a whole grain bun",
+    "alt": "PBJ pocket with string cheese",
+    "sides": [
+      "Crackers (both lunch options)"
+    ]
+  },
+  "2026-12-15": {
+    "main": "Italian cheesy bread with dipping sauce",
+    "alt": "Bagel lunch with fruit yogurt & sunflower seeds"
+  },
+  "2026-12-16": {
+    "main": "Brunch for lunch: mini pancakes, turkey sausage links & hash brown",
+    "alt": "PBJ pocket with string cheese & crackers"
+  },
+  "2026-12-17": {
+    "main": "Mix it up: entree choices"
+  },
+  "2026-12-18": {
+    "main": "Red sack lunch day: sandwich with fruit, veggies & Wonderland crackers"
   }
 }

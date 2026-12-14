@@ -21,8 +21,8 @@ assert.match(show(upcoming(at('2026-10-31', 13), COUNTDOWNS, CUSTODY)).join('|')
 assert.equal(upcoming(d('2026-10-30'), COUNTDOWNS, null)[0].label, 'Eliza turns 9!');
 assert.equal(upcoming(d('2026-10-30'), COUNTDOWNS, null)[0].days, 0);
 assert.match(show(upcoming(d('2027-10-01'), COUNTDOWNS, null))[0], /^Eliza turns 10! 29$/);
-// After Thanksgiving it rolls off; yearly dates wrap into next year. Fri Nov 27 at Dad's, Mom's Sat.
-assert.deepEqual(show(upcoming(d('2026-11-27'), COUNTDOWNS, CUSTODY)), ["Back to Mom’s 1", 'Christmas 28', "New Year's Day 35"]);
+// After Thanksgiving it rolls off; yearly dates wrap into next year. Fri Nov 27 at Dad's (Dad weekend Sat → Mom Sun).
+assert.deepEqual(show(upcoming(d('2026-11-27'), COUNTDOWNS, CUSTODY)), ["Back to Mom’s 2", 'Christmas 28', "New Year's Day 35"]);
 assert.deepEqual(show(upcoming(d('2027-01-02'), COUNTDOWNS, null)), ['Eliza turns 10! 301', 'Halloween 302', 'Christmas 357']); // one-off Thanksgiving 2026 is gone
 // Empty config and no custody: nothing, so the tile hides.
 assert.deepEqual(upcoming(d('2026-10-24'), [], null), []);
